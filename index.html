@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <title> RA Moda Infantil</title>
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <img src="assets/ra-infantil.png" alt="RA Moda Infantil Logo" class="logo-image">
+        </div>
+        <div class="search-container">
+            <input placeholder="Procurar um denguinho..." class="search-input">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+        <div class="cart-icon">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span class="cart-badge">0</span>
+        </div>
+    </header>
+
+    <div class="categories-container">
+        <nav class="categories-bar">
+            <button class="category-btn active" data-category="all"><i class="fa-solid fa-shapes"></i> Todos</button>
+            <button class="category-btn" data-category="bebes"><i class="fa-solid fa-baby-bottle"></i> Bebês</button>
+            <button class="category-btn" data-category="meninas"><i class="fa-solid fa-dress"></i> Meninas</button>
+            <button class="category-btn" data-category="meninos"><i class="fa-solid fa-dinosaur"></i> Meninos</button>
+            <button class="category-btn" data-category="acessorios"><i class="fa-solid fa-hat-winter"></i>
+                Acessórios</button>
+        </nav>
+    </div>
+
+
+    <main class="products">
+        <div class="products-container"></div>
+    </main>
+
+    <div class="cart-overlay"></div>
+    <aside class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Sua Sacolinha <i class="fa-solid fa-bag-shopping"></i></h3>
+            <button class="close-cart-btn">&times;</button>
+        </div>
+        <div class="cart-body"></div>
+
+        <div class="cart-footer">
+            <div class="options-toggle">
+                <button class="delivery-btn active" data-option="delivery"><i class="fa-solid fa-truck-fast"></i>
+                    Entrega</button>
+                <button class="delivery-btn" data-option="pickup"><i class="fa-solid fa-store"></i> Retirada</button>
+            </div>
+
+            <div id="delivery-form-container">
+                <div class="form-group"><label for="delivery-name">Nome do Responsável</label><input type="text"
+                        id="delivery-name" placeholder="Nome e sobrenome" required></div>
+                <div class="form-group"><label for="delivery-phone">Seu Telefone (WhatsApp)</label><input type="tel"
+                        id="delivery-phone" placeholder="(XX) XXXXX-XXXX" maxlength="15" required></div>
+                <div class="form-group"><label for="delivery-cep">CEP</label><input type="text" id="delivery-cep"
+                        placeholder="00000-000" maxlength="9" required></div>
+                <div class="form-group"><label for="delivery-address">Endereço</label><textarea id="delivery-address"
+                        placeholder="Rua, Número, Bairro, Complemento" required></textarea>
+                </div>
+                <div class="delivery-fee-notice">A taxa de entrega será calculada de acordo com a sua região.</div>
+
+                <div class="payment-options-container">
+                    <h4>Forma de Pagamento</h4>
+                    <label class="payment-option selected"><input type="radio" name="payment" value="PIX" checked> <span
+                            class="radio-custom"></span> PIX</label>
+                    <label class="payment-option"><input type="radio" name="payment" value="Cartão de Crédito"> <span
+                            class="radio-custom"></span> Cartão de Crédito</label>
+                    <label class="payment-option"><input type="radio" name="payment" value="Cartão de Débito"> <span
+                            class="radio-custom"></span> Cartão de Débito</label>
+                    <label class="payment-option"><input type="radio" name="payment" value="Dinheiro"> <span
+                            class="radio-custom"></span> Dinheiro</label>
+                    <div id="troco-container" style="display: none;">
+                        <div class="form-group"><label for="troco-para">Precisa de troco para quanto?</label><input
+                                type="number" id="troco-para" placeholder="Ex: 50"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="pickup-form-container" style="display: none;">
+                <div class="form-group"><label for="pickup-name">Nome para Retirada</label><input type="text"
+                        id="pickup-name" placeholder="Digite nome e sobrenome" required></div>
+                <div class="form-group">
+                    <label>Agende a Data e Hora</label>
+                    <div class="date-time-row">
+                        <input type="date" id="pickup-date" required>
+                        <select id="pickup-time" required>
+                            <option value="" disabled selected>Selecione</option>
+                            <option value="10:00">10:00</option>
+                            <option value="11:00">11:00</option>
+                            <option value="14:00">14:00</option>
+                            <option value="15:00">15:00</option>
+                            <option value="16:00">16:00</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="coupon-container"><input type="text" id="coupon-input" placeholder="Cupom de desconto"><button
+                    id="apply-coupon-btn">Aplicar</button></div>
+            <p id="coupon-feedback" class="coupon-feedback"></p>
+            <div class="cart-summary">
+                <div class="summary-line"><span>Subtotal</span><span id="cart-subtotal">R$ 0,00</span></div>
+                <div class="summary-line discount-line" style="display: none;"><span>Desconto</span><span
+                        id="cart-discount">- R$ 0,00</span></div>
+                <div class="summary-line total"><span>Total</span><span id="cart-total">R$ 0,00</span></div>
+            </div>
+        </div>
+
+        <div class="finish-order-btn-container">
+            <button id="finish-order-btn" class="finish-order-btn" disabled><i class="fab fa-whatsapp"></i> Finalizar
+                Pedido</button>
+        </div>
+    </aside>
+
+    <div class="view-cart-banner">
+        <p>Total: <span id="banner-total">R$ 0,00</span></p>
+        <button class="view-cart-banner-btn">Ver Sacolinha</button>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 - RA Moda Infantil. Todos os direitos reservados.</p>
+    </footer>
+
+</body>
+<script src="script.js"></script>
+
+</html>
